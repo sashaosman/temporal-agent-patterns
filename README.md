@@ -1,0 +1,57 @@
+# Temporal Agent Patterns
+
+Durable execution patterns for AI agent platforms, built on Temporal.
+
+Agent work is long running, flaky, and full of human gates. A research task
+runs for twenty minutes, waits two days for an approval, then publishes. If
+that lives in a regular process, every deploy and every crash is a chance to
+lose it. These patterns are the ones I reach for when agent work has to
+survive the real world.
+
+## The patterns
+
+**ResearchWithApproval**
+Agent work with a human gate in the middle. The workflow gathers sources,
+drafts a result, then waits on a signal. The wait is durable: workers can
+restart, deploy, or crash and the workflow is still there when the human
+answers. No polling, no held threads, no state table to babysit.
+
+**FanOutResearch**
+Split a broad question into subtopics and run each as a child workflow.
+Branches fail and retry independently, and each one keeps its own clean
+history, which matters when you need to explain what the system did.
+
+**ScheduledDigest**
+A recurring workflow that continues as new on each cycle. History stays
+bounded no matter how long the schedule runs, which is the detail everyone
+forgets until a workflow has two million events.
+
+## Why Temporal for agents
+
+- Agent steps fail in creative ways. Retries with real backoff beat a
+  hand rolled retry loop in a queue consumer.
+- Approvals and waits are first class signals and timers, not rows in a
+  database that a cron job sweeps.
+- The history is the audit trail. Every activity, input, and result is
+  recorded in order, which makes postmortems and compliance reviews
+  dramatically easier.
+
+## Run it
+
+```bash
+temporal server start-dev
+pip install -e .
+python -m patterns.worker
+```
+
+## Tests
+
+Activity logic is plain async Python and unit tested without a server:
+
+```bash
+pytest
+```
+
+## License
+
+MIT
