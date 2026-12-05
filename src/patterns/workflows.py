@@ -23,6 +23,7 @@ from temporalio import workflow
 with workflow.unsafe.imports_passed_through():
     from .activities import draft_summary, gather_sources, publish
     from .models import ResearchRequest, ResearchResult
+    from .policies import TIMEOUTS, retry_policy
 
 
 @workflow.defn
@@ -37,12 +38,16 @@ class ResearchWithApproval:
     @workflow.run
     async def run(self, request: ResearchRequest) -> ResearchResult:
         sources = await workflow.execute_activity(
-            gather_sources, request, start_to_close_timeout=timedelta(minutes=5)
+            gather_sources,
+            request,
+            start_to_close_timeout=TIMEOUTS["fetch"],
+            retry_policy=retry_policy("fetch"),
         )
         result = await workflow.execute_activity(
             draft_summary,
             args=[request.topic, sources],
-            start_to_close_timeout=timedelta(minutes=10),
+            start_to_close_timeout=TIMEOUTS["model"],
+            retry_policy=retry_policy("model"),
         )
 
         # The human gate. The workflow is durable while it waits: the worker
@@ -53,7 +58,10 @@ class ResearchWithApproval:
             return result
 
         await workflow.execute_activity(
-            publish, result, start_to_close_timeout=timedelta(minutes=2)
+            publish,
+            result,
+            start_to_close_timeout=TIMEOUTS["publish"],
+            retry_policy=retry_policy("publish"),
         )
         return result
 
