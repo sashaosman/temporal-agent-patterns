@@ -3,6 +3,7 @@ pyproject.toml
 src/patterns/__init__.py
 src/patterns/activities.py
 src/patterns/models.py
+src/patterns/policies.py
 src/patterns/worker.py
 src/patterns/workflows.py
 src/temporal_agent_patterns.egg-info/PKG-INFO
@@ -11,3 +12,4 @@ src/temporal_agent_patterns.egg-info/dependency_links.txt
 src/temporal_agent_patterns.egg-info/requires.txt
 src/temporal_agent_patterns.egg-info/top_level.txt
 tests/test_activities.py
+tests/test_policies.py

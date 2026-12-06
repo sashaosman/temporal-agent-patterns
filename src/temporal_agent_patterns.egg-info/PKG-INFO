@@ -30,6 +30,13 @@ Split a broad question into subtopics and run each as a child workflow.
 Branches fail and retry independently, and each one keeps its own clean
 history, which matters when you need to explain what the system did.
 
+**Retry and timeout presets**
+Not every activity deserves the same retries. Fetches are flaky and cheap,
+model calls are slow and cost money, publishing is the step you least want
+to run twice. `patterns.policies` holds one preset per kind so workflows
+stop carrying copied magic numbers, and `examples/retry_and_timeout.py`
+walks through a workflow that uses them.
+
 **ScheduledDigest**
 A recurring workflow that continues as new on each cycle. History stays
 bounded no matter how long the schedule runs, which is the detail everyone
