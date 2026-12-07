@@ -8,12 +8,36 @@ from __future__ import annotations
 
 import asyncio
 
+from temporalio import activity
+
 from .models import ResearchRequest, ResearchResult
 
 
 async def gather_sources(request: ResearchRequest) -> list[str]:
     await asyncio.sleep(0)
     return request.sources or [f"source on {request.topic}"]
+
+
+async def gather_sources_in_chunks(
+    request: ResearchRequest, chunk_size: int = 2
+) -> list[str]:
+    """Fetch sources a few at a time, heartbeating between chunks.
+
+    A fetch that pulls a lot of sources can run for a while, and without
+    heartbeats Temporal cannot tell a slow fetch from a dead worker, so
+    it kills and retries work that was actually fine. Heartbeat after
+    each chunk and set a heartbeat_timeout on the call; the detail says
+    how far it got, which is what you want in the event history when a
+    fetch does die halfway.
+    """
+    sources = request.sources or [f"source on {request.topic}"]
+    found: list[str] = []
+    for start in range(0, len(sources), chunk_size):
+        found.extend(sources[start : start + chunk_size])
+        await asyncio.sleep(0)
+        if activity.in_activity():
+            activity.heartbeat(f"{len(found)}/{len(sources)} sources")
+    return found
 
 
 async def draft_summary(topic: str, sources: list[str]) -> ResearchResult:

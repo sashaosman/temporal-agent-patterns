@@ -20,7 +20,7 @@ from datetime import timedelta
 from temporalio import workflow
 
 with workflow.unsafe.imports_passed_through():
-    from patterns.activities import draft_summary, gather_sources, publish
+    from patterns.activities import draft_summary, gather_sources_in_chunks, publish
     from patterns.models import ResearchRequest
     from patterns.policies import TIMEOUTS, retry_policy
 
@@ -30,11 +30,11 @@ class ResearchWithRetries:
     @workflow.run
     async def run(self, request: ResearchRequest) -> str:
         sources = await workflow.execute_activity(
-            gather_sources,
+            gather_sources_in_chunks,
             request,
             start_to_close_timeout=TIMEOUTS["fetch"],
             retry_policy=retry_policy("fetch"),
-            # heartbeat if a fetch can legitimately run long; a missing
+            # the fetch heartbeats after each chunk of sources; a missing
             # heartbeat is how temporal tells a slow fetch from a dead one
             heartbeat_timeout=timedelta(minutes=1),
         )
