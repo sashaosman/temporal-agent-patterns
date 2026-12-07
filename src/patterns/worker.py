@@ -12,7 +12,12 @@ import os
 from temporalio.client import Client
 from temporalio.worker import Worker
 
-from .activities import draft_summary, gather_sources, publish
+from .activities import (
+    draft_summary,
+    gather_sources,
+    gather_sources_in_chunks,
+    publish,
+)
 from .workflows import FanOutResearch, ResearchWithApproval, ScheduledDigest
 
 TASK_QUEUE = "agent-patterns"
@@ -24,7 +29,7 @@ async def main() -> None:
         client,
         task_queue=TASK_QUEUE,
         workflows=[ResearchWithApproval, FanOutResearch, ScheduledDigest],
-        activities=[gather_sources, draft_summary, publish],
+        activities=[gather_sources, gather_sources_in_chunks, draft_summary, publish],
     )
     await worker.run()
 
