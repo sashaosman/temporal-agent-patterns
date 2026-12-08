@@ -25,6 +25,11 @@ drafts a result, then waits on a signal. The wait is durable: workers can
 restart, deploy, or crash and the workflow is still there when the human
 answers. No polling, no held threads, no state table to babysit.
 
+**Approval deadlines**
+Not every gate should wait forever. `examples/approval_timeout.py` gives
+the approval wait two days, then hands the draft back unpublished and
+marked as timed out. A missed deadline never counts as a yes.
+
 **FanOutResearch**
 Split a broad question into subtopics and run each as a child workflow.
 Branches fail and retry independently, and each one keeps its own clean

@@ -18,7 +18,12 @@ from .activities import (
     gather_sources_in_chunks,
     publish,
 )
-from .workflows import FanOutResearch, ResearchWithApproval, ScheduledDigest
+from .workflows import (
+    FanOutResearch,
+    FanOutResearchPartial,
+    ResearchWithApproval,
+    ScheduledDigest,
+)
 
 TASK_QUEUE = "agent-patterns"
 
@@ -28,7 +33,12 @@ async def main() -> None:
     worker = Worker(
         client,
         task_queue=TASK_QUEUE,
-        workflows=[ResearchWithApproval, FanOutResearch, ScheduledDigest],
+        workflows=[
+            ResearchWithApproval,
+            FanOutResearch,
+            FanOutResearchPartial,
+            ScheduledDigest,
+        ],
         activities=[gather_sources, gather_sources_in_chunks, draft_summary, publish],
     )
     await worker.run()

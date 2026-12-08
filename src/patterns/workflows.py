@@ -22,6 +22,7 @@ from temporalio import workflow
 
 with workflow.unsafe.imports_passed_through():
     from .activities import draft_summary, gather_sources, publish
+    from .fanout import BranchResult, collect_branches
     from .models import ResearchRequest, ResearchResult
     from .policies import TIMEOUTS, retry_policy
 
@@ -79,6 +80,30 @@ class FanOutResearch:
             for topic in topics
         ]
         return list(await asyncio.gather(*handles))
+
+
+@workflow.defn
+class FanOutResearchPartial:
+    """Fan-out for when partial results beat no results.
+
+    Same shape as FanOutResearch, but a branch that fails (its child
+    workflow errors out after retries) comes back as a BranchResult
+    with the error on it instead of failing the whole run. The caller
+    decides whether the surviving branches are enough to proceed.
+    """
+
+    @workflow.run
+    async def run(self, topics: list[str]) -> list[BranchResult]:
+        handles = [
+            workflow.start_child_workflow(
+                ResearchWithApproval.run,
+                ResearchRequest(topic=topic),
+                id=f"research-partial-{topic}",
+            )
+            for topic in topics
+        ]
+        outcomes = await asyncio.gather(*handles, return_exceptions=True)
+        return collect_branches(topics, list(outcomes))
 
 
 @workflow.defn
