@@ -36,6 +36,14 @@ class ResearchWithApproval:
     def approve(self, decision: bool) -> None:
         self._approved = decision
 
+    @workflow.query
+    def approval_state(self) -> str:
+        # callers should not have to dig through history to learn whether
+        # the human has answered yet
+        if self._approved is None:
+            return "pending"
+        return "approved" if self._approved else "rejected"
+
     @workflow.run
     async def run(self, request: ResearchRequest) -> ResearchResult:
         sources = await workflow.execute_activity(

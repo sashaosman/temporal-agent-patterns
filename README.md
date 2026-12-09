@@ -16,6 +16,12 @@ drafts a result, then waits on a signal. The wait is durable: workers can
 restart, deploy, or crash and the workflow is still there when the human
 answers. No polling, no held threads, no state table to babysit.
 
+**Approval state query**
+Waiting callers can ask the workflow directly. `ResearchWithApproval`
+exposes an `approval_state` query that returns `pending`, `approved`,
+or `rejected`, so nobody has to read workflow history just to learn
+whether the human has decided yet.
+
 **Approval deadlines**
 Not every gate should wait forever. `examples/approval_timeout.py` gives
 the approval wait two days, then hands the draft back unpublished and
