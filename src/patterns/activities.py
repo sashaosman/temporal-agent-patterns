@@ -53,3 +53,33 @@ async def draft_summary(topic: str, sources: list[str]) -> ResearchResult:
 async def publish(result: ResearchResult) -> str:
     await asyncio.sleep(0)
     return f"published:{result.topic}"
+
+
+# saga steps and their compensations. In a real system create_draft
+# writes the draft row, announce posts to the channel, and the retract
+# activities take those back down. Here they are stand ins with the
+# same shape, so the workflow logic is what gets tested.
+
+async def create_draft(result: ResearchResult) -> str:
+    await asyncio.sleep(0)
+    return f"draft:{result.topic}"
+
+
+async def announce(result: ResearchResult) -> str:
+    await asyncio.sleep(0)
+    return f"announced:{result.topic}"
+
+
+async def delete_draft(result: ResearchResult) -> str:
+    await asyncio.sleep(0)
+    return f"draft-deleted:{result.topic}"
+
+
+async def retract_publish(result: ResearchResult) -> str:
+    await asyncio.sleep(0)
+    return f"retracted:{result.topic}"
+
+
+async def retract_announcement(result: ResearchResult) -> str:
+    await asyncio.sleep(0)
+    return f"announcement-retracted:{result.topic}"

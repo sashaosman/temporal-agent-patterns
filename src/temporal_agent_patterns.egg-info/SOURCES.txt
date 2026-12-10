@@ -13,5 +13,6 @@ src/temporal_agent_patterns.egg-info/dependency_links.txt
 src/temporal_agent_patterns.egg-info/requires.txt
 src/temporal_agent_patterns.egg-info/top_level.txt
 tests/test_activities.py
+tests/test_approval_query.py
 tests/test_fanout.py
 tests/test_policies.py
