@@ -21,10 +21,26 @@ from datetime import timedelta
 from temporalio import workflow
 
 with workflow.unsafe.imports_passed_through():
-    from .activities import draft_summary, gather_sources, publish
+    from .activities import (
+        announce,
+        create_draft,
+        delete_draft,
+        draft_summary,
+        gather_sources,
+        publish,
+        retract_announcement,
+        retract_publish,
+    )
     from .fanout import BranchResult, collect_branches
     from .models import ResearchRequest, ResearchResult
     from .policies import TIMEOUTS, retry_policy
+    from .saga import compensation_plan
+
+_COMPENSATIONS = {
+    "delete_draft": delete_draft,
+    "retract_publish": retract_publish,
+    "retract_announcement": retract_announcement,
+}
 
 
 @workflow.defn
@@ -112,6 +128,49 @@ class FanOutResearchPartial:
         ]
         outcomes = await asyncio.gather(*handles, return_exceptions=True)
         return collect_branches(topics, list(outcomes))
+
+
+@workflow.defn
+class PublishSaga:
+    """Draft, publish, announce, with compensation if a step gives up.
+
+    Each forward step is recorded as it lands. If a later step fails
+    past its retries, the compensations for the completed steps run in
+    reverse (see patterns.saga) and the failure is re-raised, so the
+    caller sees a failed run whose side effects were taken back down
+    rather than a half published result sitting there quietly.
+    """
+
+    @workflow.run
+    async def run(self, result: ResearchResult) -> list[str]:
+        steps = [
+            ("create_draft", create_draft),
+            ("publish", publish),
+            ("announce", announce),
+        ]
+        completed: list[str] = []
+        done: list[str] = []
+        try:
+            for name, activity_fn in steps:
+                done.append(
+                    await workflow.execute_activity(
+                        activity_fn,
+                        result,
+                        start_to_close_timeout=TIMEOUTS["publish"],
+                        retry_policy=retry_policy("publish"),
+                    )
+                )
+                completed.append(name)
+        except Exception:
+            for undo_name in compensation_plan(completed):
+                await workflow.execute_activity(
+                    _COMPENSATIONS[undo_name],
+                    result,
+                    start_to_close_timeout=TIMEOUTS["publish"],
+                    retry_policy=retry_policy("publish"),
+                )
+            raise
+        return done
 
 
 @workflow.defn

@@ -13,14 +13,20 @@ from temporalio.client import Client
 from temporalio.worker import Worker
 
 from .activities import (
+    announce,
+    create_draft,
+    delete_draft,
     draft_summary,
     gather_sources,
     gather_sources_in_chunks,
     publish,
+    retract_announcement,
+    retract_publish,
 )
 from .workflows import (
     FanOutResearch,
     FanOutResearchPartial,
+    PublishSaga,
     ResearchWithApproval,
     ScheduledDigest,
 )
@@ -37,9 +43,20 @@ async def main() -> None:
             ResearchWithApproval,
             FanOutResearch,
             FanOutResearchPartial,
+            PublishSaga,
             ScheduledDigest,
         ],
-        activities=[gather_sources, gather_sources_in_chunks, draft_summary, publish],
+        activities=[
+            gather_sources,
+            gather_sources_in_chunks,
+            draft_summary,
+            publish,
+            create_draft,
+            announce,
+            delete_draft,
+            retract_publish,
+            retract_announcement,
+        ],
     )
     await worker.run()
 
