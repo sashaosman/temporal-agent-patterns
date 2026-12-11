@@ -46,6 +46,10 @@ records each step as it lands; if a later step gives up, the
 compensations for the steps that did land run in reverse order
 (retract the announcement, retract the publish, delete the draft)
 before the failure surfaces. `patterns.saga` holds the plan logic.
+`examples/publish_saga.py` runs it against a local server, and
+`examples/saga_approval_deadline.py` adds a human gate in front of the
+publish step: draft first, wait up to two days for approval, and
+compensate the draft away if the answer is no or never comes.
 
 **ScheduledDigest**
 A recurring workflow that continues as new on each cycle. History stays

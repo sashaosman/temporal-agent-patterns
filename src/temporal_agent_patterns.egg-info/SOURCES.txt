@@ -5,6 +5,7 @@ src/patterns/activities.py
 src/patterns/fanout.py
 src/patterns/models.py
 src/patterns/policies.py
+src/patterns/saga.py
 src/patterns/worker.py
 src/patterns/workflows.py
 src/temporal_agent_patterns.egg-info/PKG-INFO
@@ -16,3 +17,4 @@ tests/test_activities.py
 tests/test_approval_query.py
 tests/test_fanout.py
 tests/test_policies.py
+tests/test_saga.py

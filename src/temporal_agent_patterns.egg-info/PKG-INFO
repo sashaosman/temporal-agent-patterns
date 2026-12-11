@@ -48,6 +48,14 @@ to run twice. `patterns.policies` holds one preset per kind so workflows
 stop carrying copied magic numbers, and `examples/retry_and_timeout.py`
 walks through a workflow that uses them.
 
+**Saga compensation for publish**
+Publishing is not one step, it is draft, publish, announce, and a
+failure in the middle leaves a mess a retry cannot fix. `PublishSaga`
+records each step as it lands; if a later step gives up, the
+compensations for the steps that did land run in reverse order
+(retract the announcement, retract the publish, delete the draft)
+before the failure surfaces. `patterns.saga` holds the plan logic.
+
 **ScheduledDigest**
 A recurring workflow that continues as new on each cycle. History stays
 bounded no matter how long the schedule runs, which is the detail everyone
