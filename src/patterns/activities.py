@@ -50,6 +50,25 @@ async def draft_summary(topic: str, sources: list[str]) -> ResearchResult:
     )
 
 
+async def draft_summary_in_chunks(
+    topic: str, sources: list[str], chunk_size: int = 2
+) -> ResearchResult:
+    """Draft a summary a few sources at a time, heartbeating as it goes.
+
+    A model call over a lot of sources is the slow step in this pipeline,
+    and it has the same problem as a long fetch: no heartbeat, no way to
+    tell slow from dead. Chunk the input, heartbeat the progress between
+    chunks, and set heartbeat_timeout on the call site.
+    """
+    seen: list[str] = []
+    for start in range(0, len(sources), chunk_size):
+        seen.extend(sources[start : start + chunk_size])
+        await asyncio.sleep(0)
+        if activity.in_activity():
+            activity.heartbeat(f"{len(seen)}/{len(sources)} sources drafted")
+    return await draft_summary(topic, seen)
+
+
 async def publish(result: ResearchResult) -> str:
     await asyncio.sleep(0)
     return f"published:{result.topic}"
