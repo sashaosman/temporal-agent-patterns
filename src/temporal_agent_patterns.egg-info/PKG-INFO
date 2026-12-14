@@ -83,6 +83,12 @@ pip install -e .
 python -m patterns.worker
 ```
 
+The worker registers the core workflows plus the runnable example
+workflows (approval deadline, approval continue-as-new, model heartbeat,
+retry presets, and the saga approval gate), so a client can start any of
+them against the same worker. The one thing it needs that was easy to
+miss: `draft_summary_in_chunks`, which the heartbeat example uses.
+
 ## Tests
 
 Activity logic is plain async Python and unit tested without a server:
