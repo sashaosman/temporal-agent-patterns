@@ -64,6 +64,9 @@ compensate the draft away if the answer is no or never comes.
 A recurring workflow that continues as new on each cycle. History stays
 bounded no matter how long the schedule runs, which is the detail everyone
 forgets until a workflow has two million events.
+`examples/scheduled_digest.py` is the client side: it starts a digest
+under a stable per topic workflow id, so rerunning the example does not
+mint a second digest for the same topic.
 
 ## Why Temporal for agents
 

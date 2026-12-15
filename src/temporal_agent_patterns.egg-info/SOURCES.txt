@@ -19,4 +19,5 @@ tests/test_fanout.py
 tests/test_new_examples.py
 tests/test_policies.py
 tests/test_saga.py
+tests/test_scheduled_digest_example.py
 tests/test_worker_registration.py
