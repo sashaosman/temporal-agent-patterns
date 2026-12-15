@@ -35,6 +35,10 @@ When losing one branch should not lose the rest, `FanOutResearchPartial`
 returns a result row per branch with the error on the failed ones;
 `examples/partial_fanout.py` is the client side, printing what came
 back and treating a partial run as a failure for scripting purposes.
+When the fan-out itself needs a human yes first,
+`examples/fanout_approval_gate.py` waits up to two days for approval
+before anything fans out, and a no or a missed deadline starts
+nothing at all.
 
 **Retry and timeout presets**
 Not every activity deserves the same retries. Fetches are flaky and cheap,
