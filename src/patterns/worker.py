@@ -51,6 +51,7 @@ _EXAMPLE_WORKFLOWS = {
     "approval_continue_as_new": "ApprovalWaitContinueAsNew",
     "approval_timeout": "ResearchWithApprovalDeadline",
     "fanout_approval_gate": "FanOutResearchWithApproval",
+    "fanout_plain_approval_gate": "FanOutPlainWithApproval",
     "model_heartbeat": "ResearchWithModelHeartbeat",
     "retry_and_timeout": "ResearchWithRetries",
     "saga_approval_deadline": "PublishSagaWithApproval",

@@ -6,6 +6,7 @@ def test_example_workflows_load():
     assert names == {
         "ApprovalWaitContinueAsNew",
         "FanOutResearchWithApproval",
+        "FanOutPlainWithApproval",
         "ResearchWithApprovalDeadline",
         "ResearchWithModelHeartbeat",
         "ResearchWithRetries",
@@ -17,4 +18,4 @@ def test_all_workflows_includes_core_and_examples_without_dupes():
     workflows = all_workflows()
     assert all(cls in workflows for cls in CORE_WORKFLOWS)
     assert len(workflows) == len({id(cls) for cls in workflows})
-    assert len(workflows) == len(CORE_WORKFLOWS) + 6
+    assert len(workflows) == len(CORE_WORKFLOWS) + 7
