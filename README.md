@@ -31,6 +31,10 @@ marked as timed out. A missed deadline never counts as a yes.
 Split a broad question into subtopics and run each as a child workflow.
 Branches fail and retry independently, and each one keeps its own clean
 history, which matters when you need to explain what the system did.
+When losing one branch should not lose the rest, `FanOutResearchPartial`
+returns a result row per branch with the error on the failed ones;
+`examples/partial_fanout.py` is the client side, printing what came
+back and treating a partial run as a failure for scripting purposes.
 
 **Retry and timeout presets**
 Not every activity deserves the same retries. Fetches are flaky and cheap,
