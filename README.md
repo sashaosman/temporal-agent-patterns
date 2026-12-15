@@ -31,6 +31,16 @@ marked as timed out. A missed deadline never counts as a yes.
 Split a broad question into subtopics and run each as a child workflow.
 Branches fail and retry independently, and each one keeps its own clean
 history, which matters when you need to explain what the system did.
+When losing one branch should not lose the rest, `FanOutResearchPartial`
+returns a result row per branch with the error on the failed ones;
+`examples/partial_fanout.py` is the client side, printing what came
+back and treating a partial run as a failure for scripting purposes.
+When the fan-out itself needs a human yes first,
+`examples/fanout_approval_gate.py` waits up to two days for approval
+before anything fans out, and a no or a missed deadline starts
+nothing at all. The plain fan-out has the same gate in
+`examples/fanout_plain_approval_gate.py`, for runs where losing one
+branch should lose the rest.
 
 **Retry and timeout presets**
 Not every activity deserves the same retries. Fetches are flaky and cheap,
