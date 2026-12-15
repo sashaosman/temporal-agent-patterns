@@ -50,6 +50,7 @@ CORE_WORKFLOWS = [
 _EXAMPLE_WORKFLOWS = {
     "approval_continue_as_new": "ApprovalWaitContinueAsNew",
     "approval_timeout": "ResearchWithApprovalDeadline",
+    "fanout_approval_gate": "FanOutResearchWithApproval",
     "model_heartbeat": "ResearchWithModelHeartbeat",
     "retry_and_timeout": "ResearchWithRetries",
     "saga_approval_deadline": "PublishSagaWithApproval",
