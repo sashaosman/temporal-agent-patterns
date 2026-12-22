@@ -25,7 +25,11 @@ whether the human has decided yet.
 **Approval deadlines**
 Not every gate should wait forever. `examples/approval_timeout.py` gives
 the approval wait two days, then hands the draft back unpublished and
-marked as timed out. A missed deadline never counts as a yes.
+marked as timed out. A missed deadline never counts as a yes. The
+continue-as-new variant waits in short rounds instead;
+`examples/approval_wait_client.py` is its client side, starting the
+wait, sending the approval, and printing the outcome plainly when the
+wait ran out instead.
 
 **FanOutResearch**
 Split a broad question into subtopics and run each as a child workflow.

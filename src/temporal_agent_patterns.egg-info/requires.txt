@@ -1,1 +1,4 @@
 temporalio>=1.7
+
+[dev]
+pytest>=8

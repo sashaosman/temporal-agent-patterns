@@ -6,6 +6,8 @@ License: MIT
 Requires-Python: >=3.10
 Description-Content-Type: text/markdown
 Requires-Dist: temporalio>=1.7
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
 
 # Temporal Agent Patterns
 
@@ -49,7 +51,9 @@ When the fan-out itself needs a human yes first,
 before anything fans out, and a no or a missed deadline starts
 nothing at all. The plain fan-out has the same gate in
 `examples/fanout_plain_approval_gate.py`, for runs where losing one
-branch should lose the rest.
+branch should lose the rest. `examples/fanout_plain_gate_client.py`
+is that gate's client: it starts the workflow, sends the approval,
+and prints what came back, saying plainly when the gate stayed shut.
 
 **Retry and timeout presets**
 Not every activity deserves the same retries. Fetches are flaky and cheap,

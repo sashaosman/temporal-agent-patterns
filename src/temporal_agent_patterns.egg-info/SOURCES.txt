@@ -18,6 +18,7 @@ tests/test_approval_query.py
 tests/test_fanout.py
 tests/test_fanout_approval_gate.py
 tests/test_fanout_plain_gate.py
+tests/test_fanout_plain_gate_client.py
 tests/test_new_examples.py
 tests/test_partial_fanout_example.py
 tests/test_policies.py
