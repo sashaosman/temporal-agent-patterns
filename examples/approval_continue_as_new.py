@@ -41,6 +41,16 @@ class ApprovalWaitContinueAsNew:
     def approve(self, decision: bool) -> None:
         self._approved = decision
 
+    @workflow.query
+    def approval_state(self) -> str:
+        # same query as ResearchWithApproval, so a client watching a
+        # long wait does not have to care which version is running;
+        # note it only sees the current run, a fresh run after
+        # continue-as-new starts pending again until it finishes
+        if self._approved is None:
+            return "pending"
+        return "approved" if self._approved else "rejected"
+
     @workflow.run
     async def run(self, request: ResearchRequest, rounds_left: int = MAX_ROUNDS) -> ResearchResult:
         sources = await workflow.execute_activity(
