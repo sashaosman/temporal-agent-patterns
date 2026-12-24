@@ -29,7 +29,9 @@ marked as timed out. A missed deadline never counts as a yes. The
 continue-as-new variant waits in short rounds instead;
 `examples/approval_wait_client.py` is its client side, starting the
 wait, sending the approval, and printing the outcome plainly when the
-wait ran out instead.
+wait ran out instead. If you did not start the wait,
+`examples/poll_approval_state.py` reconnects by workflow id and polls
+the `approval_state` query until it decides.
 
 **FanOutResearch**
 Split a broad question into subtopics and run each as a child workflow.

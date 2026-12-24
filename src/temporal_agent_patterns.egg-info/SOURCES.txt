@@ -16,6 +16,7 @@ src/temporal_agent_patterns.egg-info/top_level.txt
 tests/test_activities.py
 tests/test_approval_query.py
 tests/test_approval_wait_client.py
+tests/test_continue_as_new_query.py
 tests/test_fanout.py
 tests/test_fanout_approval_gate.py
 tests/test_fanout_plain_gate.py
