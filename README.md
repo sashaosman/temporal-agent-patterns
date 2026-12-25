@@ -49,6 +49,10 @@ nothing at all. The plain fan-out has the same gate in
 branch should lose the rest. `examples/fanout_plain_gate_client.py`
 is that gate's client: it starts the workflow, sends the approval,
 and prints what came back, saying plainly when the gate stayed shut.
+If you did not start the gated run, `examples/poll_fanout_gate.py`
+reconnects by workflow id and polls the gate's `approval_state`
+query until it decides, with the same exit codes as the other
+polling example.
 
 **Retry and timeout presets**
 Not every activity deserves the same retries. Fetches are flaky and cheap,
