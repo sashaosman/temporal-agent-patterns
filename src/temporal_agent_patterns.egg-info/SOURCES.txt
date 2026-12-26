@@ -6,6 +6,7 @@ src/patterns/fanout.py
 src/patterns/models.py
 src/patterns/policies.py
 src/patterns/saga.py
+src/patterns/tracing.py
 src/patterns/worker.py
 src/patterns/workflows.py
 src/temporal_agent_patterns.egg-info/PKG-INFO
@@ -19,12 +20,15 @@ tests/test_approval_wait_client.py
 tests/test_continue_as_new_query.py
 tests/test_fanout.py
 tests/test_fanout_approval_gate.py
+tests/test_fanout_gate_client.py
 tests/test_fanout_plain_gate.py
 tests/test_fanout_plain_gate_client.py
 tests/test_new_examples.py
 tests/test_partial_fanout_example.py
 tests/test_policies.py
 tests/test_poll_approval_state.py
+tests/test_poll_fanout_gate.py
 tests/test_saga.py
 tests/test_scheduled_digest_example.py
+tests/test_tracing.py
 tests/test_worker_registration.py

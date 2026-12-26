@@ -31,32 +31,16 @@ from temporalio.client import Client
 from approval_continue_as_new import ApprovalWaitContinueAsNew
 
 
-def decided(state: str) -> bool:
-    return state != "pending"
-
-
-def exit_code_for(state: str) -> int:
-    if state == "approved":
-        return 0
-    if state == "rejected":
-        return 1
-    return 2
+from polling import decided, exit_code_for
+from polling import watch as _watch
 
 
 async def watch(handle, max_polls: int = 30, interval: float = 1.0, sleep=asyncio.sleep):
-    """Poll approval_state until it decides or the polls run out.
-
-    Returns the last state seen. The sleep is injectable so tests do
-    not sit around waiting for a fake clock.
-    """
-    state = "pending"
-    for attempt in range(max_polls):
-        state = await handle.query(ApprovalWaitContinueAsNew.approval_state)
-        if decided(state):
-            break
-        if attempt + 1 < max_polls:
-            await sleep(interval)
-    return state
+    """Poll this workflow's approval_state; the loop lives in polling.py."""
+    return await _watch(
+        handle, ApprovalWaitContinueAsNew.approval_state,
+        max_polls=max_polls, interval=interval, sleep=sleep,
+    )
 
 
 async def main() -> int:

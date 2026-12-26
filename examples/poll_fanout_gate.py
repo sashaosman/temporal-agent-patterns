@@ -33,32 +33,16 @@ from temporalio.client import Client
 from fanout_approval_gate import FanOutResearchWithApproval
 
 
-def decided(state: str) -> bool:
-    return state != "pending"
-
-
-def exit_code_for(state: str) -> int:
-    if state == "approved":
-        return 0
-    if state == "rejected":
-        return 1
-    return 2
+from polling import decided, exit_code_for
+from polling import watch as _watch
 
 
 async def watch(handle, max_polls: int = 30, interval: float = 1.0, sleep=asyncio.sleep):
-    """Poll the gate's approval_state until it decides or polls run out.
-
-    Returns the last state seen. Sleep is injectable so tests do not
-    wait on a real clock.
-    """
-    state = "pending"
-    for attempt in range(max_polls):
-        state = await handle.query(FanOutResearchWithApproval.approval_state)
-        if decided(state):
-            break
-        if attempt + 1 < max_polls:
-            await sleep(interval)
-    return state
+    """Poll this workflow's approval_state; the loop lives in polling.py."""
+    return await _watch(
+        handle, FanOutResearchWithApproval.approval_state,
+        max_polls=max_polls, interval=interval, sleep=sleep,
+    )
 
 
 async def main() -> int:

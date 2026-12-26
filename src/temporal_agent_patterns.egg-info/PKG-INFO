@@ -8,6 +8,9 @@ Description-Content-Type: text/markdown
 Requires-Dist: temporalio>=1.7
 Provides-Extra: dev
 Requires-Dist: pytest>=8; extra == "dev"
+Provides-Extra: tracing
+Requires-Dist: opentelemetry-api>=1.26; extra == "tracing"
+Requires-Dist: opentelemetry-sdk>=1.26; extra == "tracing"
 
 # Temporal Agent Patterns
 
@@ -60,6 +63,14 @@ nothing at all. The plain fan-out has the same gate in
 branch should lose the rest. `examples/fanout_plain_gate_client.py`
 is that gate's client: it starts the workflow, sends the approval,
 and prints what came back, saying plainly when the gate stayed shut.
+If you did not start the gated run, `examples/poll_fanout_gate.py`
+reconnects by workflow id and polls the gate's `approval_state`
+query until it decides, with the same exit codes as the other
+polling example. `examples/fanout_gate_client.py` is the partial
+gate's own client: it starts the gated workflow, sends the
+approval, and prints one line per branch, saying plainly when the
+gate stayed shut. The two polling examples share their watch loop
+through `examples/polling.py`; only the workflow they query differs.
 
 **Retry and timeout presets**
 Not every activity deserves the same retries. Fetches are flaky and cheap,
@@ -87,6 +98,21 @@ forgets until a workflow has two million events.
 `examples/scheduled_digest.py` is the client side: it starts a digest
 under a stable per topic workflow id, so rerunning the example does not
 mint a second digest for the same topic.
+
+## Integrations
+
+**OpenTelemetry** (https://github.com/open-telemetry/opentelemetry-python,
+Apache License 2.0), through the Temporal Python SDK's own contrib
+package (https://github.com/temporalio/sdk-python, MIT License).
+`patterns.tracing.tracing_interceptor()` builds the SDK's
+TracingInterceptor, with the import done lazily so the patterns
+never require the OpenTelemetry packages; install the `tracing`
+extra (`pip install temporal-agent-patterns[tracing]`) and pass the
+interceptor to `Client.connect` to have spans follow workflow and
+activity calls. `patterns.tracing.branch_attributes()` turns a
+finished fan-out into the flat span attributes a trace wants:
+branch counts and the failed topics. No upstream code is copied or
+vendored here.
 
 ## Why Temporal for agents
 
