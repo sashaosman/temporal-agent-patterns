@@ -85,6 +85,21 @@ forgets until a workflow has two million events.
 under a stable per topic workflow id, so rerunning the example does not
 mint a second digest for the same topic.
 
+## Integrations
+
+**OpenTelemetry** (https://github.com/open-telemetry/opentelemetry-python,
+Apache License 2.0), through the Temporal Python SDK's own contrib
+package (https://github.com/temporalio/sdk-python, MIT License).
+`patterns.tracing.tracing_interceptor()` builds the SDK's
+TracingInterceptor, with the import done lazily so the patterns
+never require the OpenTelemetry packages; install the `tracing`
+extra (`pip install temporal-agent-patterns[tracing]`) and pass the
+interceptor to `Client.connect` to have spans follow workflow and
+activity calls. `patterns.tracing.branch_attributes()` turns a
+finished fan-out into the flat span attributes a trace wants:
+branch counts and the failed topics. No upstream code is copied or
+vendored here.
+
 ## Why Temporal for agents
 
 - Agent steps fail in creative ways. Retries with real backoff beat a
