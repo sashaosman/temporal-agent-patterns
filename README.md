@@ -76,7 +76,9 @@ before the failure surfaces. `patterns.saga` holds the plan logic.
 `examples/publish_saga.py` runs it against a local server, and
 `examples/saga_approval_client.py` is the client that starts it and sends the approval. `examples/saga_approval_deadline.py` adds a human gate in front of the
 publish step: draft first, wait up to two days for approval, and
-compensate the draft away if the answer is no or never comes.
+compensate the draft away if the answer is no or never comes. That
+workflow now answers the same `approval_state` query as the others,
+and `examples/poll_saga_approval.py` is its watcher.
 
 **ScheduledDigest**
 A recurring workflow that continues as new on each cycle. History stays
