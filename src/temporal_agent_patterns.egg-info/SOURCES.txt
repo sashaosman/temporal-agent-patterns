@@ -29,6 +29,7 @@ tests/test_policies.py
 tests/test_poll_approval_state.py
 tests/test_poll_fanout_gate.py
 tests/test_poll_plain_fanout_gate.py
+tests/test_poll_saga_approval.py
 tests/test_saga.py
 tests/test_saga_approval_client.py
 tests/test_scheduled_digest_example.py

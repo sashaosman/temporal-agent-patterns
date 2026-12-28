@@ -41,6 +41,15 @@ class ResearchWithApprovalDeadline:
     def approve(self, decision: bool) -> None:
         self._approved = decision
 
+    @workflow.query
+    def approval_state(self) -> str:
+        # same vocabulary as the other approval workflows, so the
+        # polling clients work here too: a deadline wait is exactly
+        # the one people want to check on without waiting it out
+        if self._approved is None:
+            return "pending"
+        return "approved" if self._approved else "rejected"
+
     @workflow.run
     async def run(self, request: ResearchRequest) -> ResearchResult:
         sources = await workflow.execute_activity(
