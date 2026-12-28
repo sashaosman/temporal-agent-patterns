@@ -54,6 +54,14 @@ class PublishSagaWithApproval:
     def approve(self, decision: bool) -> None:
         self._approved = decision
 
+    @workflow.query
+    def approval_state(self) -> str:
+        # same vocabulary as the research approval workflows, so one
+        # polling client pattern works across all of them
+        if self._approved is None:
+            return "pending"
+        return "approved" if self._approved else "rejected"
+
     @workflow.run
     async def run(self, result: ResearchResult) -> list[str]:
         done: list[str] = []
