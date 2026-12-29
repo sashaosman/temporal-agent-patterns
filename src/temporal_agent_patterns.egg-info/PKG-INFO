@@ -45,7 +45,8 @@ continue-as-new variant waits in short rounds instead;
 wait, sending the approval, and printing the outcome plainly when the
 wait ran out instead. If you did not start the wait,
 `examples/poll_approval_state.py` reconnects by workflow id and polls
-the `approval_state` query until it decides.
+the `approval_state` query until it decides. The deadline wait answers
+the same query, and `examples/poll_approval_deadline.py` is its watcher.
 
 **FanOutResearch**
 Split a broad question into subtopics and run each as a child workflow.
