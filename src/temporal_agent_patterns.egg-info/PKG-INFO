@@ -50,6 +50,10 @@ the same query, and `examples/poll_approval_deadline.py` is its watcher.
 `examples/approval_deadline_client.py` is the deadline workflow's own
 client side, starting it, sending the approval, and keeping a timed out
 draft apart from a rejected one in what it prints.
+`examples/poll_continue_as_new.py` is the watcher for the
+continue-as-new wait: it reconnects by workflow id and polls the
+same query, keeping in mind the state resets to pending for a
+round right after each continue-as-new.
 
 **FanOutResearch**
 Split a broad question into subtopics and run each as a child workflow.

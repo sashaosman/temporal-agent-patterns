@@ -29,6 +29,7 @@ tests/test_partial_fanout_example.py
 tests/test_policies.py
 tests/test_poll_approval_deadline.py
 tests/test_poll_approval_state.py
+tests/test_poll_continue_as_new.py
 tests/test_poll_fanout_gate.py
 tests/test_poll_plain_fanout_gate.py
 tests/test_poll_saga_approval.py
