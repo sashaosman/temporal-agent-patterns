@@ -91,6 +91,8 @@ publish step: draft first, wait up to two days for approval, and
 compensate the draft away if the answer is no or never comes. That
 workflow now answers the same `approval_state` query as the others,
 and `examples/poll_saga_approval.py` is its watcher.
+`examples/start_and_watch_saga_approval.py` combines the two: it starts
+the workflow, sends the approval, and polls the gate until it decides.
 
 **ScheduledDigest**
 A recurring workflow that continues as new on each cycle. History stays
