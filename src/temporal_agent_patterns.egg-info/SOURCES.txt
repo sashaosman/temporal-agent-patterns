@@ -36,5 +36,6 @@ tests/test_poll_saga_approval.py
 tests/test_saga.py
 tests/test_saga_approval_client.py
 tests/test_scheduled_digest_example.py
+tests/test_start_and_watch_continue_as_new.py
 tests/test_tracing.py
 tests/test_worker_registration.py

@@ -54,6 +54,10 @@ draft apart from a rejected one in what it prints.
 continue-as-new wait: it reconnects by workflow id and polls the
 same query, keeping in mind the state resets to pending for a
 round right after each continue-as-new.
+`examples/start_and_watch_continue_as_new.py` puts the two halves
+in one run: it starts the wait, sends the approval, and polls
+approval_state until it decides, only blocking on the result once
+the gate has actually answered.
 
 **FanOutResearch**
 Split a broad question into subtopics and run each as a child workflow.
